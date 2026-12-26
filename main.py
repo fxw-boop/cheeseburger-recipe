@@ -17,6 +17,7 @@ MAX_CHARS = 160
 
 
 def check(line: str) -> None:
+    assert line == line.strip(), "entry must not have surrounding white space"
     assert line.strip(), "entry must not be only white space"
     assert "\n" not in line, "entry must be a single line"
     assert len(line) <= MAX_CHARS, f"entry is {len(line)} chars, gate is {MAX_CHARS}"
